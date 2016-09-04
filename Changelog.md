@@ -1,4 +1,3 @@
-# Changelog
 ## Target version: **0.2**
 
 ### Api changes
