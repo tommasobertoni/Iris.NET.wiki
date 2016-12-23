@@ -1,8 +1,8 @@
 ## **v0.2**
 
-### Api changes
-
-- Renamed *Send* and *SendToBroadcast* to **Publish** and **PublishToBroadcast** (issue [#2](https://github.com/tommasobertoni/Iris.NET/issues/2)).
+### Name changes
+- Renamed *Send* and *SendToBroadcast* to **Publish** and **PublishToBroadcast** (issue [#2](https://github.com/tommasobertoni/Iris.NET/issues/2)) - [Breaking Change]
+- Renamed *IrisServerLocalNode* to **IrisLocalNode** (issue [#3](https://github.com/tommasobertoni/Iris.NET/issues/3)) - [Breaking Change]
 
 ### Behaviour changes
 
