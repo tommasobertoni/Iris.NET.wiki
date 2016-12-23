@@ -32,8 +32,8 @@ node.Send("worldnews", "something good happened");
 ```
 - Unsubscribe from a channel<br>
 ```csharp
-// If you have a reference to the IDisposableSubscription returned by the Subscribe method
-// you can simply write
+// If you have a reference to the IDisposableSubscription returned by the
+// Subscribe method you can simply write
 subscription.Dispose();
 ```
 ```csharp
