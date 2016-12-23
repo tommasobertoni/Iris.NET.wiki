@@ -16,7 +16,7 @@ IrisServerConfig config = new IrisServerConfig(new IrisPubSubRouter());
 IrisServerLocalNode node = new IrisServerLocalNode();
 node.Connect(config);
 ```
-### Create and connect a network node:<br>
+### Create and connect a node over the network:<br>
 ```csharp
 IrisClientConfig config = new IrisClientConfig() { Hostname = "127.0.0.1", Port = 2200 };
 IrisClientNode node = new IrisClientNode();
