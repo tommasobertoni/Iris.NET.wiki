@@ -1,9 +1,9 @@
-- Create and start a server:<br>
+### Create and start a server:<br>
 ```csharp
 IrisServer server = new IrisServer();
 server.Start(2200); // Start on port 2200
 ```
-- Create and connect a local node:<br>
+### Create and connect a local node:<br>
 ```csharp
 // If you have a server and you want to use the same subscription network
 IrisServerConfig config = server.GetServerConfig();
@@ -16,21 +16,21 @@ IrisServerConfig config = new IrisServerConfig(new IrisPubSubRouter());
 IrisServerLocalNode node = new IrisServerLocalNode();
 node.Connect(config);
 ```
-- Create and connect a network node:<br>
+### Create and connect a network node:<br>
 ```csharp
 IrisClientConfig config = new IrisClientConfig() { Hostname = "127.0.0.1", Port = 2200 };
 IrisClientNode node = new IrisClientNode();
 node.Connect(config);
 ```
-- Subscribe to a channel
+### Subscribe to a channel
 ```csharp
 IDisposableSubscription subscription = node.Subscribe("worldnews", MyContentHandler);
 ```
-- Send a message
+### Send a message
 ```csharp
 node.Send("worldnews", "something good happened");
 ```
-- Unsubscribe from a channel<br>
+### Unsubscribe from a channel<br>
 ```csharp
 // If you have a reference to the IDisposableSubscription returned by the
 // Subscribe method you can simply write
@@ -40,5 +40,5 @@ subscription.Dispose();
 // Otherwise you can use the Unsubscribe method
 node.Unsubscribe("worldnews", MyContentHandler);
 ```
-<br>
+<br><br>
 For more examples and use cases head over to the *[Iris.NET.Demo project](https://github.com/tommasobertoni/Iris.NET/tree/master/Iris.NET.Demo/Iris.NET.Demo)*.
