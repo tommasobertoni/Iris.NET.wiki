@@ -1,7 +1,7 @@
 - Create and start a server:<br>
 ```csharp
 IrisServer server = new IrisServer();
-server.Start(22000); // Start on port 22000
+server.Start(2200); // Start on port 2200
 ```
 - Create and connect a local node:<br>
 ```csharp
@@ -18,7 +18,7 @@ node.Connect(config);
 ```
 - Create and connect a network node:<br>
 ```csharp
-IrisClientConfig config = new IrisClientConfig() { Hostname = "127.0.0.1", Port = 22000 };
+IrisClientConfig config = new IrisClientConfig() { Hostname = "127.0.0.1", Port = 2200 };
 IrisClientNode node = new IrisClientNode();
 node.Connect(config);
 ```
