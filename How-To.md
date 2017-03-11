@@ -13,7 +13,7 @@ IrisServerConfig config = server.GetServerConfig();
 IrisServerConfig config = new IrisServerConfig(new IrisPubSubRouter());
 ```
 ```csharp
-IrisServerLocalNode node = new IrisServerLocalNode();
+IrisLocalNode node = new IrisLocalNode();
 node.Connect(config);
 ```
 ### Create and connect a node over the network:<br>
@@ -24,11 +24,13 @@ node.Connect(config);
 ```
 ### Subscribe to a channel
 ```csharp
-IDisposableSubscription subscription = node.Subscribe("worldnews", MyContentHandler);
+Task<IDisposableSubscription> asyncSubscriptionRequest = node.Subscribe("worldnews", MyContentHandler);
+// The task is resolved when the subscription request is sent over the network stream
+IDisposableSubscription subscription = await asyncSubscriptionRequest;
 ```
-### Send a message
+### Publish a message
 ```csharp
-node.Send("worldnews", "something good happened");
+await node.Publish("worldnews", "something good happened");
 ```
 ### Unsubscribe from a channel<br>
 ```csharp
@@ -38,7 +40,7 @@ subscription.Dispose();
 ```
 ```csharp
 // Otherwise you can use the Unsubscribe method
-node.Unsubscribe("worldnews", MyContentHandler);
+await node.Unsubscribe("worldnews", MyContentHandler);
 ```
-<br><br>
+
 For more examples and use cases head over to the *[Iris.NET.Demo project](https://github.com/tommasobertoni/Iris.NET/tree/master/Iris.NET.Demo/Iris.NET.Demo)*.
